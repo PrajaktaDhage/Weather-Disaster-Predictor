@@ -1,0 +1,29 @@
+<!-- templates/chart.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Chart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% if graphJSON %}
+        <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    {% endif %}
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Weather Data Chart</h1>
+
+        {% if graphJSON %}
+            <div id="weatherChart"></div>
+            <script type="text/javascript">
+                var graphs = {{ graphJSON | safe }};
+                Plotly.newPlot('weatherChart', graphs.data, graphs.layout);
+            </script>
+        {% else %}
+            <p>No graph data available.</p>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}" class="graph-button">⬅️ Back to Weather Page</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <h2>Weather in {{ weather_data.city }}</h2>
+    <p>{{ weather_data.description }}</p>
+    <p>Temperature: {{ weather_data.temperature }}°C</p>
+    <img src="http://openweathermap.org/img/wn/{{ weather_data.icon }}.png" alt="Weather icon">
+    <br><br>
+    <a href="/">Back</a>
+{% endblock %}
